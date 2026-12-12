@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StrideAssist</title>
+<meta name="description" content="Smart shoe and ankle assist for children with Duchenne muscular dystrophy. Shop the shoe, exoskeleton and full system, read the manuals and send an order request.">
+<meta name="theme-color" content="#2F4BFF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout concept: shop-style page. Black announcement ticker, bold uppercase headlines, flat color blocks, product cards with illustrations. */
+:root{
+  --bg:#FFFFFF; --surface:#F4F6FA; --surface2:#E9EDF5; --fg:#0A0A0A; --muted:#55606E; --line:#D9DFEA;
+  --accent:#2F4BFF; --accent-fg:#FFFFFF; --signal:#FF4D2E; --ok:#17A06A; --warn:#E39B00;
+  --blue:#2F4BFF; --coral:#FF4D2E; --sun:#FFC933; --mint:#2ED3A3; --violet:#7B5CFF; --ink:#0A0A0A;
+  --display:'Archivo','Arial Narrow',Arial,sans-serif; --body:'Inter','Segoe UI',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B0D12; --surface:#151922; --surface2:#1E2430; --fg:#F4F6FA; --muted:#A3AEBD; --line:#2A3242;
+  --accent:#7C90FF; --accent-fg:#0B0D12; --signal:#FF6A4D; --ok:#3FD08F; --warn:#F2B63C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B0D12; --surface:#151922; --surface2:#1E2430; --fg:#F4F6FA; --muted:#A3AEBD; --line:#2A3242;
+  --accent:#7C90FF; --accent-fg:#0B0D12; --signal:#FF6A4D; --ok:#3FD08F; --warn:#F2B63C; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);margin:0;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;font-weight:900;text-wrap:balance}
+h1{font-size:clamp(2.8rem,9vw,7rem);font-stretch:85%}
+h2{font-size:clamp(2rem,5.5vw,3.8rem);font-stretch:90%}
+h3{font-size:1.25rem;line-height:1.05}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding-top:env(safe-area-inset-top,0px)}
+.ticker .track{display:inline-flex;gap:0;animation:slide 32s linear infinite;padding:9px 0}
+.ticker span{padding:0 28px}.ticker span::after{content:"✦";margin-left:56px;color:var(--sun)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--fg)}
+header.top .wrap{display:flex;align-items:center;gap:22px;padding-block:12px}
+.logo{font-family:var(--display);font-weight:900;font-size:1.5rem;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;background:var(--coral);display:inline-block;transform:skewX(-14deg)}
+header.top nav{display:flex;gap:20px;overflow-x:auto}
+header.top nav a{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:.88rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:3px solid transparent}
+header.top nav a:hover{border-color:var(--coral)}
+.themebtn{font:inherit;font-size:.8rem;font-weight:600;border:2px solid var(--fg);background:transparent;color:var(--fg);padding:5px 12px;cursor:pointer;border-radius:0}
+.btn{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;border:2px solid var(--fg);border-radius:0;padding:14px 24px;background:var(--fg);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .12s}
+.btn::after{content:"→"}
+.btn:hover{transform:translate(3px,-3px);box-shadow:-3px 3px 0 var(--coral)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.light{background:#fff;color:#0A0A0A;border-color:#fff}
+.btn.sm{padding:10px 16px;font-size:.82rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center;padding-block:56px 64px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.lead{font-size:1.15rem;margin-top:22px;max-width:30em;color:#E3E8FF}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .eyebrow{color:#C9D2FF}
+.hero .art{position:relative;min-width:0}
+.hero .art .disc{position:absolute;inset:6% 4% 0 8%;background:var(--coral);border-radius:50%}
+.hero .art svg{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 18px 0 rgba(0,0,0,.18))}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.6}}
+.note{background:var(--sun);color:#0A0A0A;font-size:.95rem;font-weight:500}
+.note .wrap{padding-block:12px}
+/* category tiles */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:2px solid var(--fg)}
+.cats a{padding:26px 20px;text-decoration:none;color:#0A0A0A;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:1.25rem;display:flex;justify-content:space-between;align-items:flex-end;min-height:130px;border-right:2px solid var(--fg)}
+.cats a:last-child{border-right:0}
+.cats a small{font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.1em;display:block}
+.cats a:hover{filter:brightness(1.07)}
+.cats a:nth-child(1){background:var(--sun)}.cats a:nth-child(2){background:var(--mint)}.cats a:nth-child(3){background:var(--coral);color:#fff}.cats a:nth-child(4){background:var(--violet);color:#fff}
+section{padding-block:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sec-head p{max-width:30em;color:var(--muted)}
+/* products */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{display:flex;flex-direction:column;min-width:0;border:2px solid var(--fg);background:var(--bg)}
+.prod .pic{aspect-ratio:1/1;display:grid;place-items:center;position:relative;border-bottom:2px solid var(--fg);overflow:hidden}
+.prod .pic svg{width:92%;height:auto}
+.prod .badge{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px}
+.prod .info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:1.15rem}
+.prod .desc{color:var(--muted);font-size:.9rem}
+.prod .price{font-family:var(--display);font-weight:800;margin-top:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-family:var(--mono);font-size:.76rem;border:2px solid var(--fg);background:transparent;color:var(--fg);padding:3px 9px;cursor:pointer;border-radius:0}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.pic.c1{background:var(--sun)}.pic.c2{background:var(--mint)}.pic.c3{background:var(--coral)}.pic.c4{background:var(--violet)}
+/* color band */
+.band{background:var(--coral);color:#fff;overflow:hidden;border-block:2px solid var(--fg)}
+.band .wrap{padding-block:46px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(2.2rem,7vw,5rem)}
+/* how it works */
+.stage{background:var(--surface);border:2px solid var(--fg);padding:14px;min-width:0}
+.stage canvas{width:100%;height:auto;display:block;background:var(--surface2)}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-family:var(--mono);font-size:.78rem}
+.readout div{background:var(--surface2);padding:8px 10px;min-width:0}
+.readout b{display:block;font-size:1.05rem;font-family:var(--display);text-transform:uppercase}
+.how{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.phases{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.phase{font:inherit;text-align:left;background:var(--bg);border:2px solid var(--fg);padding:14px;cursor:pointer;color:var(--fg);min-width:0;border-radius:0}
+.phase[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.phase span{font-family:var(--mono);font-size:.72rem;opacity:.7}
+.phase b{display:block;font-family:var(--display);font-size:1.1rem;text-transform:uppercase}
+.explain{border:2px solid var(--fg);padding:18px;margin-top:12px;background:var(--bg)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{border:2px solid var(--fg);padding:22px;min-width:0;background:var(--bg)}
+.card p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;display:inline-block;padding:3px 8px;color:#0A0A0A}
+.card:nth-child(1) .tag{background:var(--sun)}.card:nth-child(2) .tag{background:var(--mint)}.card:nth-child(3) .tag{background:var(--coral);color:#fff}.card:nth-child(4) .tag{background:var(--violet);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.scroll{overflow-x:auto;border:2px solid var(--fg);margin-top:24px;background:var(--bg)}
+.safety{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:2px solid var(--fg)}
+.safety div{padding:20px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);margin:0 -2px -2px 0;min-width:0}
+.safety b{display:block;font-family:var(--display);text-transform:uppercase;font-size:1.05rem;margin-bottom:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:.85rem;border:2px solid var(--fg);background:var(--bg);color:var(--fg);padding:9px 16px;cursor:pointer;border-radius:0}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.panel{border:2px solid var(--fg);padding:24px;margin-top:12px;min-width:0;background:var(--bg)}
+.panel ol,.panel ul{margin:10px 0 0;padding-left:1.2em}.panel li{margin:6px 0}
+pre,code{font-family:var(--mono);font-size:.84rem}
+pre{background:var(--surface2);padding:12px 14px;overflow-x:auto;margin:12px 0 0;position:relative}
+.copy{position:absolute;top:6px;right:6px;font:inherit;font-size:.72rem;padding:3px 9px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);cursor:pointer;border-radius:0}
+/* forms */
+.formwrap{background:var(--sun);color:#0A0A0A;border-block:2px solid var(--fg)}
+.formwrap .eyebrow,.formwrap .sub{color:#2a2a2a}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.82rem;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:2px solid #0A0A0A;background:#fff;color:#0A0A0A;min-width:0;border-radius:0}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.check input{width:auto;margin-top:5px}
+.msg{padding:12px 16px;font-size:.94rem;margin-top:12px;background:var(--surface2);color:var(--fg)}
+.msg.ok{border-left:6px solid var(--ok)}.msg.err{border-left:6px solid var(--signal)}
+.formwrap .msg{background:#fff;color:#0A0A0A}
+.stars{display:flex;gap:4px}
+.star{font-size:1.8rem;line-height:1;background:none;border:0;cursor:pointer;color:#B9A44A;padding:2px}
+.star.on{color:#0A0A0A}
+.review{border:2px solid var(--fg);padding:18px;min-width:0;background:var(--bg)}
+.review .who{font-weight:700}.review small{color:var(--muted);font-family:var(--mono);font-size:.72rem}
+.rvlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.sum{display:flex;align-items:baseline;gap:12px;margin-top:20px}
+.sum b{font-family:var(--display);font-size:3.2rem}
+.revwrap form{background:var(--surface);border:2px solid var(--fg);padding:22px;margin-top:26px}
+.revwrap label{color:var(--fg)}
+.qrbox{display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:2px solid var(--fg);padding:22px}
+.qrbox #qr{background:#fff;padding:10px;width:148px;height:148px}
+.qrbox #qr svg{width:100%;height:100%;display:block}
+footer{background:var(--ink);color:#C9D0DB;padding-block:44px 56px;font-size:.9rem}
+footer .big{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,9vw,6rem);text-transform:uppercase;color:#fff;line-height:.9;margin-bottom:22px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr}.cats{grid-template-columns:1fr 1fr}.cats a:nth-child(2){border-right:0}.cats a:nth-child(-n+2){border-bottom:2px solid var(--fg)}.how{grid-template-columns:1fr}form{grid-template-columns:1fr}header.top nav{display:none}}
+@media (max-width:520px){.products{grid-template-columns:1fr}header.top .wrap{gap:10px}.logo{font-size:1.1rem;min-width:0}.logo span{overflow:hidden;text-overflow:ellipsis}.btn.sm{padding:9px 12px}.themebtn{padding:5px 8px}}
+@media (prefers-reduced-motion:reduce){.ticker .track,.pulse{animation:none}html{scroll-behavior:auto}}
+
+/* effects */
+#prog{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:4px;background:linear-gradient(90deg,var(--coral),var(--sun),var(--mint),var(--violet));transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
+.hero .b1{width:420px;height:420px;background:var(--violet);left:-120px;top:-80px;animation:float1 14s ease-in-out infinite}
+.hero .b2{width:360px;height:360px;background:var(--mint);right:-90px;bottom:-120px;animation:float2 17s ease-in-out infinite}
+.hero .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 60%);pointer-events:none;left:0;top:0;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+.hero:hover .glow{opacity:1}
+@keyframes float1{50%{transform:translate(90px,60px) scale(1.15)}}
+@keyframes float2{50%{transform:translate(-80px,-50px) scale(1.2)}}
+.w{display:inline-block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*.14s)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(4deg)}}
+.hero .art{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.hero .art img.herophoto{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;border:4px solid #fff;box-shadow:14px 14px 0 var(--ink);display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff}
+.stat{padding:26px 22px;border-right:1px solid #2b2b2b}.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,6vw,4rem);line-height:1;color:var(--sun)}
+.stat:nth-child(2) b{color:var(--mint)}.stat:nth-child(3) b{color:var(--coral)}.stat:nth-child(4) b{color:#A99BFF}
+.stat span{font-size:.88rem;color:#C9D0DB}
+.band2{background:var(--bg);border-block:2px solid var(--fg);overflow:hidden;white-space:nowrap}
+.band2 .track{display:inline-flex;animation:slide 24s linear infinite reverse}
+.band2 span{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(3rem,10vw,7rem);line-height:1.1;padding:6px 36px;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.band2 span:nth-child(4n+2){-webkit-text-stroke:0;color:var(--coral)}
+.band2 span:nth-child(4n+3){-webkit-text-stroke:0;color:var(--blue)}
+.prod{transition:transform .25s,box-shadow .25s}
+.prod:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--fg)}
+.prod .pic svg{transition:transform .15s ease-out}
+.prod .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.prod:hover .pic::after{transform:translateX(120%);transition:transform .7s}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gal button{border:2px solid var(--fg);padding:0;background:var(--surface2);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;border-radius:0}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal button:hover img{transform:scale(1.08)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:80;padding:20px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:90vh;display:block}
+.lb button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;font-size:2.4rem;line-height:1;background:#fff;color:#000;border:0;width:46px;height:46px;cursor:pointer}
+.contactband{background:var(--violet);color:#fff;padding-block:64px}
+.fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:40}
+.fab a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:.72rem;text-decoration:none;color:#fff;border:2px solid #0A0A0A;box-shadow:3px 3px 0 #0A0A0A;transition:transform .15s}
+.fab a:hover{transform:translate(-2px,-2px)}
+.fab .f1{background:#1FAF5A}.fab .f2{background:var(--coral)}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #2b2b2b}}
+@media (prefers-reduced-motion:reduce){.hero .blob,.hero .art,.band2 .track,.w{animation:none}.rv{opacity:1;transform:none;transition:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Smart shoe sensors</span><span>Ankle assist exoskeleton</span><span>Sizes 235 · 250 · 265 mm</span><span>Made in Amritsar</span><span>Fitted with your clinician</span><span>Request a quote today</span>
+  <span>Smart shoe sensors</span><span>Ankle assist exoskeleton</span><span>Sizes 235 · 250 · 265 mm</span><span>Made in Amritsar</span><span>Fitted with your clinician</span><span>Request a quote today</span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><i></i><span class="co">StrideAssist</span></a>
+  <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#manuals">Manuals</a><a href="#reviews">Reviews</a></nav>
+  <button class="themebtn" id="themeBtn" type="button">Theme</button>
+  <a class="btn sm" href="#order">Order</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="glow" id="glow"></div>
+  <div class="wrap" style="position:relative">
+    <div>
+      <p class="eyebrow">New · Smart shoe and ankle assist</p>
+      <h1 style="margin-top:14px"><span class="w" style="--d:0">Every</span> <span class="w" style="--d:1">step,</span> <em class="w" style="--d:2">supported.</em></h1>
+      <p class="lead"><span class="co">StrideAssist</span> reads each step through four pressure sensors in a 3D-printed shoe and gives a gentle, limited push at the ankle at the right moment. Made for children with Duchenne muscular dystrophy.</p>
+      <div class="cta"><a class="btn light" href="#shop">Shop now</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="#how">See how it works</a></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="disc"></div>
+      <svg viewBox="0 0 600 380" role="img">
+        <path d="M70 262 C70 200 105 128 165 112 L240 96 C268 150 335 196 410 206 C480 212 548 224 562 258 L562 284 L70 284 Z" fill="#FFFFFF"/>
+        <path d="M165 112 L240 96 C250 118 262 138 278 154 L170 170 Z" fill="#2F4BFF"/>
+        <path d="M300 168 C340 196 380 206 410 208 L330 214 Z" fill="#FFC933"/>
+        <path d="M150 190 L220 176 M165 214 L250 198 M185 236 L285 218" stroke="#0A0A0A" stroke-width="7" stroke-linecap="round"/>
+        <rect x="56" y="276" width="520" height="40" rx="20" fill="#0A0A0A"/>
+        <rect x="56" y="306" width="520" height="10" rx="5" fill="#FFC933"/>
+        <g fill="#FF4D2E" stroke="#fff" stroke-width="4"><circle class="pulse" cx="140" cy="296" r="9"/><circle cx="290" cy="296" r="9"/><circle class="pulse" cx="430" cy="296" r="9"/><circle cx="505" cy="296" r="9"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<div class="note"><div class="wrap"><b>Fitted with your clinician.</b> <span class="co">StrideAssist</span> is not a certified medical device. A physiotherapist or orthotist sets the angle limits, and a child should always be supervised while using it.</div></div>
+
+<div class="stats">
+  <div class="stat"><b data-count="4">4</b><span>pressure sensors per foot</span></div>
+  <div class="stat"><b data-count="50">50</b><span>readings every second</span></div>
+  <div class="stat"><b data-count="3">3</b><span>shoe sizes, 235 to 265 mm</span></div>
+  <div class="stat"><b data-count="2">2</b><span>servo options, 9 g and 35 kg·cm</span></div>
+</div>
+
+<div class="cats">
+  <a href="#shop"><div>Shoes<small>235 · 250 · 265</small></div><span>→</span></a>
+  <a href="#shop"><div>Exoskeleton<small>9 g · 35 kg·cm</small></div><span>→</span></a>
+  <a href="#shop"><div>Full system<small>Shoes + assist + app</small></div><span>→</span></a>
+  <a href="#shop"><div>Print files<small>STL + G-code</small></div><span>→</span></a>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Shop</p><h2 style="margin-top:8px">Pick your kit</h2></div><p>Prices are confirmed after you send a request. We check availability and size first.</p></div>
+    <div class="products">
+      <article class="prod">
+        <div class="pic c1" data-key="shoe"><span class="badge">New</span>
+          <svg viewBox="0 0 300 220"><path d="M30 150 C30 105 52 62 88 54 L125 46 C140 78 175 100 215 106 C250 110 272 118 280 138 L280 162 L30 162 Z" fill="#fff" stroke="#0A0A0A" stroke-width="5"/><path d="M88 54 L125 46 C132 60 140 70 150 80 L90 90 Z" fill="#2F4BFF"/><rect x="24" y="152" width="262" height="26" rx="13" fill="#0A0A0A"/><g fill="#FF4D2E" stroke="#fff" stroke-width="3"><circle cx="72" cy="165" r="6"/><circle cx="150" cy="165" r="6"/><circle cx="222" cy="165" r="6"/><circle cx="258" cy="165" r="6"/></g></svg></div>
+        <div class="info"><h3>Smart shoe pair</h3><p class="desc">3D-printed sole with four pressure sensors and a sealed electronics box.</p>
+          <div class="chips" role="group" aria-label="Shoe size"><button class="chip" type="button" aria-pressed="false" data-size="235 mm">235</button><button class="chip" type="button" aria-pressed="true" data-size="250 mm">250</button><button class="chip" type="button" aria-pressed="false" data-size="265 mm">265</button></div>
+          <div class="price">Price on request</div>
+          <button class="btn sm buy" type="button" data-product="Smart shoe pair">Request quote</button></div>
+      </article>
+      <article class="prod">
+        <div class="pic c2" data-key="exo">
+          <svg viewBox="0 0 300 220"><rect x="128" y="10" width="26" height="92" rx="13" fill="#0A0A0A" transform="rotate(8 141 56)"/><circle cx="148" cy="102" r="18" fill="#FF4D2E" stroke="#0A0A0A" stroke-width="5"/><rect x="132" y="108" width="24" height="76" rx="12" fill="#0A0A0A" transform="rotate(-3 144 146)"/><rect x="104" y="150" width="34" height="30" fill="#2F4BFF" stroke="#0A0A0A" stroke-width="4"/><circle cx="141" cy="184" r="13" fill="#FFC933" stroke="#0A0A0A" stroke-width="5"/><path d="M70 196 L230 196 Q252 196 252 208 L70 208 Z" fill="#0A0A0A"/><path d="M118 190 L238 190" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+        <div class="info"><h3>Ankle exoskeleton</h3><p class="desc">Printed thigh and shank frame with an ankle servo. Choose the 9 g demo or the 35 kg·cm drive.</p>
+          <div class="chips" role="group" aria-label="Servo"><button class="chip" type="button" aria-pressed="true" data-prod="Ankle exoskeleton, 9 g demo model">9 g</button><button class="chip" type="button" aria-pressed="false" data-prod="Ankle exoskeleton, 35 kg·cm version">35 kg·cm</button></div>
+          <div class="price">Price on request</div>
+          <button class="btn sm buy" type="button" data-product="Ankle exoskeleton, 9 g demo model" data-dyn="1">Request quote</button></div>
+      </article>
+      <article class="prod">
+        <div class="pic c3" data-key="system"><span class="badge">Complete</span>
+          <svg viewBox="0 0 300 220"><rect x="40" y="30" width="110" height="74" rx="8" fill="#fff" stroke="#0A0A0A" stroke-width="5"/><path d="M55 80 L75 58 L95 70 L115 46 L135 62" fill="none" stroke="#FF4D2E" stroke-width="6" stroke-linejoin="round"/><rect x="70" y="104" width="50" height="12" fill="#0A0A0A"/><rect x="170" y="44" width="90" height="60" rx="6" fill="#0A0A0A"/><g fill="#2ED3A3"><circle cx="190" cy="64" r="5"/><circle cx="212" cy="64" r="5"/><circle cx="234" cy="64" r="5"/></g><path d="M40 190 C40 160 56 138 80 132 L108 126 C118 148 140 162 164 166 C186 168 200 174 204 186 L204 196 L40 196 Z" fill="#fff" stroke="#0A0A0A" stroke-width="5"/><rect x="34" y="190" width="180" height="16" rx="8" fill="#0A0A0A"/><rect x="226" y="124" width="22" height="80" rx="11" fill="#0A0A0A"/><circle cx="237" cy="204" r="11" fill="#FFC933" stroke="#0A0A0A" stroke-width="4"/></svg></div>
+        <div class="info"><h3>Full system</h3><p class="desc">Shoes, exoskeleton, controller, Raspberry Pi and the live dashboard. Everything you need to start.</p>
+          <div class="chips" aria-hidden="true"><span class="chip" style="cursor:default">Best value</span></div>
+          <div class="price">Price on request</div>
+          <button class="btn sm buy" type="button" data-product="Full system (shoes, exoskeleton, controller and dashboard)">Request quote</button></div>
+      </article>
+      <article class="prod">
+        <div class="pic c4" data-key="parts">
+          <svg viewBox="0 0 300 220"><g transform="translate(150 110)"><circle r="62" fill="#fff" stroke="#0A0A0A" stroke-width="6"/><circle r="22" fill="#FFC933" stroke="#0A0A0A" stroke-width="6"/><g stroke="#0A0A0A" stroke-width="12" stroke-linecap="round"><path d="M0 -62 L0 -82"/><path d="M0 62 L0 82"/><path d="M-62 0 L-82 0"/><path d="M62 0 L82 0"/><path d="M44 44 L58 58"/><path d="M-44 -44 L-58 -58"/><path d="M44 -44 L58 -58"/><path d="M-44 44 L-58 58"/></g></g></svg></div>
+        <div class="info"><h3>Printed parts</h3><p class="desc">STL and G-code files for the shoe, bars, knee mount and calf and thigh supports. Print on an Ender 3 in PLA.</p>
+          <div class="chips" aria-hidden="true"><span class="chip" style="cursor:default">Digital files</span></div>
+          <div class="price">Price on request</div>
+          <button class="btn sm buy" type="button" data-product="Printed parts only (STL and G-code files)">Request quote</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="band"><div class="wrap"><h2>Four sensors.<br>One smart step.</h2><a class="btn light" href="#how">See the four phases</a></div></div>
+
+<div class="band2" aria-hidden="true"><div class="track"><span>Sense</span><span>Assist</span><span>Walk</span><span>Repeat</span><span>Sense</span><span>Assist</span><span>Walk</span><span>Repeat</span></div></div>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">How it works</p><h2 style="margin-top:8px">Four phases<br>of every step</h2></div><p>Pick a phase to see what the sensors read and what the ankle does. The angles shown are an example; the real limits are set by a clinician.</p></div>
+  <div class="how">
+    <div class="stage" aria-label="Live walking diagram">
+      <canvas id="cv" width="720" height="520" role="img" aria-label="Animated side view of a foot and shank going through the four phases of a step"></canvas>
+      <div class="readout">
+        <div>Phase<b id="roPhase">Heel strike</b></div>
+        <div>Ankle target<b id="roAngle">0°</b></div>
+        <div>Servo<b id="roServo">hold</b></div>
+      </div>
+    </div>
+    <div>
+      <div class="phases" id="phaseBtns" style="margin-top:0"></div>
+      <div class="explain" id="phaseText"></div>
+      <div style="margin-top:12px"><button class="btn ghost sm" id="playBtn" type="button">Pause animation</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="system" style="background:var(--surface);border-block:2px solid var(--fg)"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">The system</p><h2 style="margin-top:8px">Four parts,<br>one team</h2></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag">Smart shoe</span><h3 style="margin-top:12px">Sensing sole</h3><p>3D-printed in PLA in sizes 235, 250 and 265 mm. Four FSR 402 pressure sensors sit under the heel, mid-foot and the two sides of the forefoot. Left and right shoes are mirrored.</p></div>
+    <div class="card"><span class="tag">Ankle assist</span><h3 style="margin-top:12px">Servo exoskeleton</h3><p>A printed thigh and shank frame with a servo at the ankle. The demo model uses a 9 g MG90S. A 35 kg·cm servo with a 2:1 pulley is the stronger option.</p></div>
+    <div class="card"><span class="tag">Brain</span><h3 style="margin-top:12px">Controller + Pi 4</h3><p>An Arduino Mega or Due reads sensors 50 times a second and enforces the safety limits. The Pi decides the gait phase, draws the dashboard and can run a small trained AI model.</p></div>
+    <div class="card"><span class="tag">Extras</span><h3 style="margin-top:12px">EMG and distance</h3><p>An EMG module reads muscle effort. An ultrasonic sensor sees obstacles ahead. An optional MPU6050 and AS5600 add leg motion and a measured ankle angle.</p></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Data rate</td><td>50 samples per second over USB serial at 115200 baud</td></tr>
+      <tr><td>Phases</td><td>Heel strike, stance, push-off, swing</td></tr>
+      <tr><td>Foot sensors</td><td>4 × FSR 402 with 10 kΩ dividers</td></tr>
+      <tr><td>Servo options</td><td>MG90S 9 g demo (direct drive) · 35 kg·cm with a 2:1 pulley</td></tr>
+      <tr><td>Servo power</td><td>Separate 4 × AA holder, about 6 V. Never from the board pins.</td></tr>
+      <tr><td>Controller</td><td>Arduino Mega 2560 (5 V) or Arduino Due (3.3 V), plus Raspberry Pi 4</td></tr>
+      <tr><td>Default ankle limits</td><td>−12° to +15° from neutral, set by the clinician</td></tr>
+      <tr><td>Printing</td><td>PLA on an Ender 3 class printer (220 mm bed). STL and G-code files supplied.</td></tr>
+      <tr><td>Price</td><td>On request. Send an order request and we reply with a quote.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="safety"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Safety first</p><h2 style="margin-top:8px">Built to let go,<br>not push harder</h2></div></div>
+  <div class="safety">
+    <div><b>Limp at power-up</b>The servo is not even attached until the Pi enables assist.</div>
+    <div><b>Angle limits</b>The target is clamped to the clinician's range and moves at a limited speed.</div>
+    <div><b>Heartbeat</b>If the Pi goes silent for a quarter of a second, the servo is released.</div>
+    <div><b>Stop button + E-STOP</b>A hardware button and a dashboard button both latch a fault. Reset is refused while the button is held.</div>
+    <div><b>Overcurrent cutoff</b>With the optional INA219 current sensor, a jam cuts power. Without it, keep a hand on the switch.</div>
+    <div><b>Testing order</b>Dummy leg first, then unloaded servo, then supervised use. Power the Pi from a battery bank while electrodes are on a child.</div>
+  </div>
+</div></section>
+
+<section id="manuals" style="background:var(--surface);border-block:2px solid var(--fg)"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Manuals</p><h2 style="margin-top:8px">Build it, wire it,<br>run it</h2></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" id="panel" role="tabpanel"></div>
+</div></section>
+
+<section id="gallery" hidden><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Gallery</p><h2 style="margin-top:8px">See it for real</h2></div></div>
+  <div class="gal" id="gGrid"></div>
+</div></section>
+<div class="lb" id="lb" hidden><img id="lbImg" alt=""><button type="button" id="lbX" aria-label="Close">×</button></div>
+
+<section id="clinicians" hidden><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Clinicians</p><h2 style="margin-top:8px">Seen and tested<br>with clinicians</h2></div></div>
+  <div class="grid" id="clGrid"></div>
+</div></section>
+
+<section id="reviews" class="revwrap"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">Reviews</p><h2 style="margin-top:8px">What people say</h2></div></div>
+  <div class="sum" id="rvSum" hidden><b id="rvAvg">0</b><div><div id="rvStars" style="color:var(--warn);font-size:1.3rem"></div><small id="rvCount" style="color:var(--muted)"></small></div></div>
+  <div class="rvlist" id="rvList"></div>
+  <div class="msg" id="rvEmpty" hidden>No reviews yet. Be the first to share your experience.</div>
+  <form id="rvForm" novalidate>
+    <div class="full"><label>Your rating</label><div class="stars" id="rvPick" role="radiogroup" aria-label="Rating"></div></div>
+    <div><label for="rName">Name</label><input id="rName" maxlength="60" autocomplete="name"></div>
+    <div><label for="rRole">Who are you?</label><select id="rRole"><option>Parent or carer</option><option>Physiotherapist or doctor</option><option>Student or maker</option><option>Visitor</option></select></div>
+    <div class="full"><label for="rText">Your review</label><textarea id="rText" maxlength="600"></textarea></div>
+    <div class="full"><button class="btn" id="rSend" type="submit">Send review</button> <small style="color:var(--muted)">We read every review before it is shown here.</small><div id="rMsg" role="status"></div></div>
+  </form>
+</div></section>
+
+<section id="order" class="formwrap"><div class="wrap">
+  <p class="eyebrow">Order</p>
+  <h2 style="margin-top:8px">Send an order request</h2>
+  <p class="sub" style="margin-top:12px;max-width:40em">Tell us what you need. We read every request and reply with availability and a price. This form takes no payment.</p>
+  <form id="orderForm" novalidate>
+    <div><label for="oName">Your name</label><input id="oName" autocomplete="name" required></div>
+    <div><label for="oCity">City and state</label><input id="oCity" autocomplete="address-level2"></div>
+    <div><label for="oPhone">Phone</label><input id="oPhone" inputmode="tel" autocomplete="tel"></div>
+    <div><label for="oEmail">Email</label><input id="oEmail" type="email" autocomplete="email"></div>
+    <div><label for="oProduct">What do you want?</label>
+      <select id="oProduct">
+        <option>Smart shoe pair (3D-printed with sensors)</option>
+        <option>Ankle exoskeleton, 9 g demo model</option>
+        <option>Ankle exoskeleton, 35 kg·cm version</option>
+        <option>Full system (shoes, exoskeleton, controller and dashboard)</option>
+        <option>Printed parts only (STL and G-code files)</option>
+      </select></div>
+    <div><label for="oSize">Shoe size (foot length)</label>
+      <select id="oSize"><option>Not needed</option><option>235 mm</option><option selected>250 mm</option><option>265 mm</option></select></div>
+    <div><label for="oQty">Quantity</label><input id="oQty" type="number" min="1" max="20" value="1"></div>
+    <div><label for="oUse">Who will use it?</label>
+      <select id="oUse"><option>Family of a child (with a clinician)</option><option>Hospital or therapy clinic</option><option>School or college project</option><option>Researcher</option></select></div>
+    <div class="full"><label for="oNotes">Notes</label><textarea id="oNotes" maxlength="800" placeholder="Child's age, foot length, anything we should know"></textarea></div>
+    <div class="full check"><input type="checkbox" id="oConsent"><label for="oConsent" style="font-weight:400;margin:0">I understand this must be set up by a physiotherapist or orthotist, that it is not a certified medical device, and that a child must be supervised while using it.</label></div>
+    <div class="full"><button class="btn" id="oSend" type="submit">Send request</button><div id="oMsg" role="status"></div></div>
+  </form>
+</div></section>
+
+<section><div class="wrap">
+  <div class="qrbox">
+    <div id="qr" aria-label="QR code for this page"></div>
+    <div><h3>Share this page</h3><p style="max-width:28em;margin-top:8px;color:var(--muted)">Scan the code with a phone camera to open this page.</p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="contactband"><div class="wrap">
+  <h2>Talk to us</h2>
+  <p style="margin-top:14px;max-width:34em">Questions about sizes, fitting or a quote? Message us and we reply as soon as we can.</p>
+  <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+    <a class="btn light" id="ctWa" href="#">WhatsApp us</a><a class="btn ghost" style="color:#fff;border-color:#fff" id="ctCall" href="#">Call</a><a class="btn ghost" style="color:#fff;border-color:#fff" id="ctMail" href="#">Email us</a>
+  </div>
+</div></section>
+
+<div class="fab"><a id="fabWa" href="#" aria-label="Chat on WhatsApp" class="f1">Chat</a><a id="fabCall" href="#" aria-label="Call us" class="f2">Call</a></div>
+<div id="prog" aria-hidden="true"></div>
+
+<footer><div class="wrap">
+  <div class="big"><span class="co">StrideAssist</span></div>
+  Amritsar, Punjab, India · <span id="ftContact"></span><br>Not a certified medical device. Always use with clinician guidance and adult supervision.
+</div></footer>
+
+<script>
+(function(){
+/* ---------- theme ---------- */
+const root=document.documentElement;
+document.getElementById('themeBtn').addEventListener('click',()=>{
+  const dark=getComputedStyle(root).colorScheme.includes('dark');
+  root.setAttribute('data-theme',dark?'light':'dark');
+});
+
+/* ---------- gait explorer ---------- */
+const PH=[
+ {n:'Heel strike',k:'01',ang:3,servo:'hold',fsr:[1,0,0,0],t:'The heel touches the ground. Only the heel sensor reads pressure. The ankle is held near neutral so the foot lands flat and does not slap.'},
+ {n:'Stance',k:'02',ang:0,servo:'hold',fsr:[1,1,1,1],t:'The whole foot is down and carries the body. All four sensors read pressure. The assist stays quiet and lets the leg bear weight.'},
+ {n:'Push-off',k:'03',ang:-10,servo:'push',fsr:[0,0,1,1],t:'The heel lifts and the toes press. The servo gives a gentle plantarflexion push to help the foot roll forward, limited by the clinician\'s range.'},
+ {n:'Swing',k:'04',ang:10,servo:'lift',fsr:[0,0,0,0],t:'The foot is in the air and no sensor reads pressure. The servo lifts the toes (dorsiflexion) so they clear the ground.'}
+];
+let cur=0,playing=true,tStart=performance.now(),manual=false,ang=0;
+const btns=document.getElementById('phaseBtns'),ptext=document.getElementById('phaseText');
+PH.forEach((p,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='phase';b.setAttribute('aria-pressed',i===0);
+  b.innerHTML='<span>'+p.k+'</span><b></b>';b.querySelector('b').textContent=p.n;
+  b.addEventListener('click',()=>{playing=false;manual=true;setPhase(i);document.getElementById('playBtn').textContent='Play animation'});
+  btns.appendChild(b);
+});
+function setPhase(i){
+  cur=i;[...btns.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  ptext.textContent=PH[i].t;
+  document.getElementById('roPhase').textContent=PH[i].n;
+  document.getElementById('roAngle').textContent=(PH[i].ang>0?'+':'')+PH[i].ang+'°';
+  document.getElementById('roServo').textContent=PH[i].servo;
+}
+document.getElementById('playBtn').addEventListener('click',e=>{
+  playing=!playing;manual=false;tStart=performance.now()-cur*1800;
+  e.target.textContent=playing?'Pause animation':'Play animation';
+});
+setPhase(0);
+
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+function css(v){return getComputedStyle(root).getPropertyValue(v).trim()}
+function draw(){
+  const W=cv.width,H=cv.height;
+  const fg=css('--fg'),muted=css('--muted'),acc=css('--accent'),sig=css('--signal'),bg=css('--surface2'),line=css('--line');
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  const gy=H-80;
+  cx.strokeStyle=line;cx.lineWidth=3;cx.beginPath();cx.moveTo(0,gy);cx.lineTo(W,gy);cx.stroke();
+  for(let x=((-(performance.now()/12))%60);x<W;x+=60){cx.beginPath();cx.moveTo(x,gy+10);cx.lineTo(x+20,gy+10);cx.stroke()}
+  const target=PH[cur].ang;ang+=(target-ang)*0.09;
+  /* ankle joint */
+  const ax=W*0.42,ay=gy-95+(cur===2?-14:0)+(cur===3?-40:0);
+  const th=-ang*Math.PI/180*1.4;
+  cx.save();cx.translate(ax,ay);
+  /* shank */
+  cx.strokeStyle=fg;cx.lineCap='round';cx.lineWidth=18;
+  cx.beginPath();cx.moveTo(-6-ang*0.6,-230);cx.lineTo(0,0);cx.stroke();
+  /* servo block */
+  cx.fillStyle=acc;cx.fillRect(-34,-44,26,34);
+  cx.rotate(th);
+  /* foot */
+  cx.fillStyle=fg;
+  cx.beginPath();cx.moveTo(-70,8);cx.lineTo(120,8);cx.quadraticCurveTo(150,8,150,30);cx.lineTo(-70,30);cx.quadraticCurveTo(-90,30,-90,18);cx.closePath();cx.fill();
+  /* sensors: heel, mid, toe-in, toe-out */
+  const pos=[-66,10,70,112];
+  PH[cur].fsr.forEach((on,i)=>{
+    cx.beginPath();cx.arc(pos[i],19,9,0,7);
+    cx.fillStyle=on?sig:bg;cx.fill();cx.lineWidth=2;cx.strokeStyle=on?sig:muted;cx.stroke();
+    if(on){cx.beginPath();cx.arc(pos[i],19,15+3*Math.sin(performance.now()/160),0,7);cx.strokeStyle=sig;cx.globalAlpha=.4;cx.stroke();cx.globalAlpha=1}
+  });
+  cx.restore();
+  /* joint pin */
+  cx.beginPath();cx.arc(ax,ay,9,0,7);cx.fillStyle=acc;cx.fill();
+  /* labels */
+  cx.fillStyle=muted;cx.font='600 18px IBM Plex Mono, monospace';
+  cx.fillText('FSR  heel · mid · toe · toe',24,36);
+  cx.fillStyle=fg;cx.fillText(PH[cur].n.toUpperCase(),24,64);
+}
+function tick(now){
+  if(playing){const idx=((Math.floor((now-tStart)/1800)%4)+4)%4;if(idx!==cur)setPhase(idx)}
+  draw();requestAnimationFrame(tick);
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){requestAnimationFrame(tick)}else{playing=false;document.getElementById('playBtn').hidden=true;draw()}
+
+/* ---------- manuals ---------- */
+const M={
+'Assemble':'<p>Print list for an Ender 3 (220 mm bed, PLA, 0.2 mm layers). Each file prints without supports once oriented as supplied.</p><ol><li>Print the shoe sole, insole and electronics box in your foot size (235, 250 or 265 mm). Mirror for the other foot.</li><li>Print the thigh bar, shank bar, knee mount and the servo ankle bracket. The 35 kg version uses split bars joined by a 40 mm half-lap and three M4 bolts.</li><li>Print the half-circle thigh support and the tapered calf support. They are editable in OpenSCAD.</li><li>Press an FSR 402 into each of the four pockets in the insole, flat side up. Run the leads to the electronics box.</li><li>Seat the servo from the inside face of its pocket, fit the horn and check it turns by hand.</li><li>Strap everything on a dummy leg before any real fitting.</li></ol>',
+'Wire (Mega)':'<p>Arduino Mega 2560 is a 5 V board.</p><div class="scroll" style="margin-top:12px"><table><thead><tr><th>Part</th><th>Connect to</th></tr></thead><tbody><tr><td>FSR ×4</td><td>5 V, FSR, then A0–A3, then 10 kΩ to GND</td></tr><tr><td>EMG module</td><td>ENV or SIG to A4; power and GND from the board</td></tr><tr><td>HC-SR04</td><td>TRIG pin 22, ECHO pin 23, VCC 5 V, GND</td></tr><tr><td>Stop button</td><td>Pin 6 to GND</td></tr><tr><td>Servo signal</td><td>Pin 10</td></tr><tr><td>Servo power</td><td>4 × AA holder through a switch. Holder minus also to Mega GND.</td></tr><tr><td>MPU6050, AS5600 (optional)</td><td>3.3 V, GND, SDA 20, SCL 21</td></tr></tbody></table></div>',
+'Wire (Due)':'<p>Arduino Due is a 3.3 V board. Never put 5 V on any pin.</p><div class="scroll" style="margin-top:12px"><table><thead><tr><th>Part</th><th>Connect to</th></tr></thead><tbody><tr><td>FSR ×4</td><td>3.3 V, FSR, then A0–A3, then 10 kΩ to GND</td></tr><tr><td>EMG module</td><td>Power from 3.3 V, ENV or SIG to A4</td></tr><tr><td>HC-SR04</td><td>VCC 5 V, TRIG pin 22, ECHO to pin 23 through a 1 kΩ and 2 kΩ divider</td></tr><tr><td>Stop button</td><td>Pin 6 to GND</td></tr><tr><td>Servo</td><td>Signal pin 10. Own battery, minus joined to Due GND.</td></tr><tr><td>USB to Pi</td><td>Programming port, with a data cable</td></tr></tbody></table></div>',
+'Power up':'<ol><li>Servo switch off. Plug the controller into the Pi with a data USB cable.</li><li>Upload the firmware. For the Mega use <code>arduino-cli</code>; for the Due use <code>bossac</code> with the supplied .bin file.</li><li>Open a terminal and check the stream:</li></ol><pre><button class="copy" type="button">Copy</button>stty -F /dev/ttyACM0 115200 raw -echo; timeout 4 cat /dev/ttyACM0 | head -6</pre><p style="margin-top:10px">You should see <code>E,BOOT</code>, <code>E,READY</code>, then lines starting with <code>D,</code>. On a Mega clone the port may be <code>/dev/ttyUSB0</code>.</p><ol start="4"><li>Start the dashboard and open it in the browser:</li></ol><pre><button class="copy" type="button">Copy</button>cd ~/dmd_shoe_pi_due/pi &amp;&amp; env -i HOME=$HOME PATH=/usr/bin:/bin ./venv/bin/python app.py</pre><p style="margin-top:10px">Open <code>http://localhost:5000</code>. It should say connected.</p>',
+'Dashboard':'<ul><li><b>Phase</b> shows the live gait phase from the four FSRs.</li><li><b>Assist and E-STOP</b> enable the servo or latch a stop. Reset clears a fault once the stop button is released.</li><li><b>Charts</b> draw the FSRs, ankle angle, current, EMG and distance.</li><li><b>Record</b> saves a CSV for training the gait model. <code>train_gait_model.py</code> builds a small 1D-CNN from your recordings.</li></ul><p style="margin-top:10px">First servo test: nothing attached to the horn, battery on, hand on the switch, target +5° then −5°, then press E-STOP and check the horn goes limp.</p>',
+'Troubleshoot':'<ul><li><b>Dashboard says not connected:</b> the controller is not sending lines. Check the port with <code>ls /dev/ttyACM* /dev/ttyUSB*</code> and the cable. A charge-only USB cable shows no port at all.</li><li><b>Fault 6 at start:</b> an I2C sensor did not answer. Switch off the IMU or encoder in the firmware if they are not wired.</li><li><b>FSR stuck at maximum:</b> the 10 kΩ resistor to GND is missing or loose.</li><li><b>Garbled characters:</b> set <code>stty ... 115200</code> before reading.</li><li><b>Servo does nothing:</b> battery minus must join controller GND, signal on pin 10, and assist must be enabled with no fault showing.</li><li><b>Distance reads −1:</b> no echo. Check TRIG and ECHO and, on the Due, the divider.</li></ul>'
+};
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+Object.keys(M).forEach((k,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('role','tab');b.textContent=k;
+  b.addEventListener('click',()=>showTab(k));tabs.appendChild(b);
+});
+function showTab(k){
+  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));
+  panel.innerHTML=M[k];
+  panel.querySelectorAll('pre').forEach(pre=>{
+    const btn=pre.querySelector('.copy');if(!btn)return;
+    btn.addEventListener('click',async()=>{
+      const txt=pre.textContent.replace(/^Copy/,'');
+      try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected'}
+      setTimeout(()=>btn.textContent='Copy',1500);
+    });
+  });
+}
+showTab('Assemble');
+
+
+/* ============ SITE SETTINGS: edit this block only ============ */
+const SITE={
+  company:'StrideAssist',                 // your company name, shown everywhere
+  whatsapp:'916283216807',                // WhatsApp number (country code, no + or spaces)
+  phone:'+91 62832 16807',                // shown on the page
+  email:'simarantack25@gmail.com',
+  /* Orders and reviews are emailed to you through FormSubmit (free). The first time someone
+     sends a form, FormSubmit emails you a link to activate it: click it once. */
+  formEndpoint:'https://formsubmit.co/ajax/simarantack25@gmail.com',
+  /* Reviews you have approved. Add one line per real review. */
+  reviews:[
+    // {name:'Full name', role:'Parent', rating:5, text:'What they said, in their own words.', date:'2026-12-01'},
+  ],
+  /* Photos with clinicians. Put each image in the images folder. Add ONLY real photos
+     of people who gave you written permission to show their photo, name and words. */
+  clinicians:[
+    // {img:'images/dr-name.jpg', name:'Dr. Full Name', role:'Paediatric physiotherapist, Hospital name', quote:'Their words, approved by them.'},
+  ]
+};
+/* =============================================================== */
+const $=id=>document.getElementById(id);
+function say(el,text,kind){el.className='msg '+kind;el.textContent=text}
+document.title=SITE.company;
+document.querySelectorAll('.co').forEach(e=>e.textContent=SITE.company);
+(function(){
+  const waUrl='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent('Hello '+SITE.company+', I would like to know more.');
+  const ft=$('ftContact');
+  [['tel:'+SITE.phone.replace(/[^+\d]/g,''),SITE.phone],['mailto:'+SITE.email,SITE.email],[waUrl,'WhatsApp']].forEach(([h,t],k)=>{
+    if(k)ft.append(' · ');const a=document.createElement('a');a.href=h;a.textContent=t;a.style.color='#fff';if(k===2){a.target='_blank';a.rel='noopener'}ft.appendChild(a);
+  });
+  const set=(id,h,t,blank)=>{const e=$(id);if(!e)return;e.href=h;if(t)e.textContent=t;if(blank){e.target='_blank';e.rel='noopener'}};
+  set('ctWa',waUrl,'WhatsApp us',1);set('ctCall','tel:'+SITE.phone.replace(/[^+\d]/g,''),'Call '+SITE.phone);set('ctMail','mailto:'+SITE.email,'Email us');
+  set('fabWa',waUrl,null,1);set('fabCall','tel:'+SITE.phone.replace(/[^+\d]/g,''));
+})();
+
+/* QR code of this page */
+try{const url=location.href.split('#')[0];
+  if(window.qrcode&&/^https?:/.test(url)){const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
+  else{$('qr').closest('section').hidden=true}}catch(e){}
+
+/* reviews shown (approved by you) */
+(function(){
+  const list=$('rvList');const R=SITE.reviews||[];
+  $('rvEmpty').hidden=R.length>0;$('rvSum').hidden=R.length===0;
+  if(!R.length)return;
+  let sum=0;
+  R.forEach(r=>{
+    sum+=Number(r.rating)||0;
+    const card=document.createElement('div');card.className='review';
+    const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:baseline';
+    const who=document.createElement('span');who.className='who';who.textContent=String(r.name||'').slice(0,60);
+    const st=document.createElement('span');st.style.color='var(--warn)';st.textContent='★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)));
+    top.append(who,st);
+    const meta=document.createElement('small');meta.textContent=[r.role,r.date].filter(Boolean).join(' · ');
+    const body=document.createElement('p');body.style.marginTop='8px';body.textContent=String(r.text||'').slice(0,600);
+    card.append(top,meta,body);list.appendChild(card);
+  });
+  const avg=sum/R.length;
+  $('rvAvg').textContent=avg.toFixed(1);
+  $('rvStars').textContent='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
+  $('rvCount').textContent=R.length+(R.length===1?' review':' reviews');
+})();
+
+/* clinician photos (only real ones you add) */
+(function(){
+  const C=SITE.clinicians||[];if(!C.length)return;
+  $('clinicians').hidden=false;const g=$('clGrid');
+  C.forEach(c=>{
+    const card=document.createElement('figure');card.className='card';card.style.margin='0';
+    const img=document.createElement('img');img.src=c.img;img.alt=(c.name||'Clinician')+(c.role?', '+c.role:'');img.loading='lazy';
+    img.style.cssText='width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--surface2)';
+    const cap=document.createElement('figcaption');cap.style.marginTop='10px';
+    const n=document.createElement('b');n.textContent=c.name||'';
+    const r=document.createElement('div');r.style.cssText='color:var(--muted);font-size:.9rem';r.textContent=c.role||'';
+    cap.append(n,r);
+    if(c.quote){const q=document.createElement('p');q.style.marginTop='8px';q.textContent='“'+c.quote+'”';cap.appendChild(q)}
+    card.append(img,cap);g.appendChild(card);
+  });
+})();
+
+/* stars */
+let rating=0;const pick=$('rvPick');
+for(let i=1;i<=5;i++){
+  const b=document.createElement('button');b.type='button';b.className='star';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',i+' star'+(i>1?'s':''));
+  b.addEventListener('click',()=>{rating=i;[...pick.children].forEach((s,j)=>s.classList.toggle('on',j<i))});
+  pick.appendChild(b);
+}
+
+/* deliver a form to you: form service, else WhatsApp, else email, else show the text to copy */
+async function deliver(subject,fields,msgEl,okText){
+  const text=subject+'\n\n'+Object.entries(fields).filter(([k,v])=>v!==''&&v!=null).map(([k,v])=>k+': '+v).join('\n');
+  if(SITE.formEndpoint){
+    try{
+      const r=await fetch(SITE.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({_subject:subject,_template:'table',_captcha:'false',_honey:'',...fields})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&String(j.success)!=='false'){say(msgEl,okText,'ok');return true}
+    }catch(e){}
+  }
+  /* fallback: let the person send the same message by WhatsApp or email */
+  say(msgEl,'We could not send that automatically. Please send it with one of these instead:','err');
+  const box=document.createElement('div');box.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px';
+  const a1=document.createElement('a');a1.className='btn sm';a1.target='_blank';a1.rel='noopener';a1.textContent='WhatsApp';a1.href='https://wa.me/'+SITE.whatsapp+'?text='+encodeURIComponent(text);
+  const a2=document.createElement('a');a2.className='btn sm ghost';a2.textContent='Email';a2.href='mailto:'+SITE.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+  box.append(a1,a2);msgEl.appendChild(box);
+  return false;
+}
+
+$('rvForm').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('rMsg');
+  const name=$('rName').value.trim(),text=$('rText').value.trim();
+  if(!rating){say(m,'Pick a star rating first.','err');return}
+  if(!name||text.length<10){say(m,'Add your name and a review of at least 10 characters.','err');return}
+  $('rSend').disabled=true;
+  const ok=await deliver('New review for '+SITE.company,{Name:name,Role:$('rRole').value,Rating:rating+' of 5',Review:text},m,'Thank you. We read every review before it is shown here.');
+  if(ok)$('rvForm').reset();
+  $('rSend').disabled=false;
+});
+
+$('orderForm').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('oMsg');
+  const name=$('oName').value.trim(),phone=$('oPhone').value.trim(),email=$('oEmail').value.trim();
+  if(!name){say(m,'Please enter your name.','err');return}
+  if(!phone&&!email){say(m,'Add a phone number or an email so we can reply.','err');return}
+  if(email&&!/^\S+@\S+\.\S+$/.test(email)){say(m,'That email address does not look right.','err');return}
+  if(!$('oConsent').checked){say(m,'Please tick the box to confirm you have read the note about clinician set-up.','err');return}
+  $('oSend').disabled=true;
+  const ok=await deliver('New order request for '+SITE.company,{Name:name,City:$('oCity').value.trim(),Phone:phone,Email:email,Product:$('oProduct').value,'Shoe size':$('oSize').value,Quantity:Math.max(1,Math.min(20,parseInt($('oQty').value,10)||1)),'Used by':$('oUse').value,Notes:$('oNotes').value.trim().slice(0,800)},m,'Request sent. We will contact you with availability and a price. No payment has been taken.');
+  if(ok)$('orderForm').reset();
+  $('oSend').disabled=false;
+});
+
+/* shop buttons: choose product and size, then jump to the order form */
+(function(){
+  let size='250 mm',dynProd='Ankle exoskeleton, 9 g demo model';
+  document.querySelectorAll('.chip[data-size]').forEach(c=>c.addEventListener('click',()=>{
+    size=c.dataset.size;document.querySelectorAll('.chip[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  }));
+  document.querySelectorAll('.chip[data-prod]').forEach(c=>c.addEventListener('click',()=>{
+    dynProd=c.dataset.prod;document.querySelectorAll('.chip[data-prod]').forEach(x=>x.setAttribute('aria-pressed',x===c));
+  }));
+  document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>{
+    const want=b.dataset.dyn?dynProd:b.dataset.product;
+    const sel=$('oProduct');
+    [...sel.options].forEach(o=>{ if(o.text.startsWith(want.split(' (')[0])) sel.value=o.value });
+    if(b.dataset.product==='Smart shoe pair'||/Full system/.test(want)){ $('oSize').value=size }
+    if(/Printed parts/.test(want)) $('oSize').value='Not needed';
+    $('order').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>$('oName').focus({preventScroll:true}),500);
+  }));
+})();
+
+/* ===== effects ===== */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* scroll progress */
+(function(){const p=$('prog');function f(){const h=document.documentElement;const m=h.scrollHeight-h.clientHeight;p.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}addEventListener('scroll',f,{passive:true});f()})();
+/* hero glow + parallax */
+(function(){
+  const hero=document.querySelector('.hero'),glow=$('glow');if(reduce||!hero)return;
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px'});
+})();
+/* product art follows the pointer */
+document.querySelectorAll('.prod .pic').forEach(pic=>{
+  if(reduce)return;
+  pic.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const el=pic.querySelector('svg');if(!el)return;const r=pic.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='translate('+(x*16)+'px,'+(y*16)+'px) rotate('+(x*6)+'deg) scale(1.05)'});
+  pic.addEventListener('pointerleave',()=>{const el=pic.querySelector('svg');if(el)el.style.transform=''});
+});
+/* reveal on scroll + counters */
+(function(){
+  if(!('IntersectionObserver' in window)||reduce)return;
+  const items=document.querySelectorAll('.prod,.card,.safety>div,.sec-head,.stage,.explain,.panel,.review,.qrbox,.scroll');
+  items.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*70)+'ms'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  items.forEach(el=>io.observe(el));
+  const co=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;co.unobserve(e.target);
+    const b=e.target.querySelector('b'),to=+b.dataset.count,t0=performance.now();
+    (function step(t){const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
+  }),{threshold:.5});
+  document.querySelectorAll('.stat').forEach(el=>co.observe(el));
+})();
+/* your own photos: drop files into the images folder with these names */
+function probe(base,cb){const exts=['jpg','jpeg','png','webp'];let i=0;(function next(){if(i>=exts.length)return;const src='images/'+base+'.'+exts[i++];const im=new Image();im.onload=()=>cb(src);im.onerror=next;im.src=src})()}
+probe('hero',src=>{const art=document.querySelector('.hero .art');const svg=art.querySelector('svg');const im=document.createElement('img');im.className='herophoto';im.src=src;im.alt='StrideAssist';if(svg)svg.replaceWith(im);const d=art.querySelector('.disc');if(d)d.style.display='none'});
+document.querySelectorAll('.prod .pic[data-key]').forEach(pic=>probe(pic.dataset.key,src=>{
+  const im=document.createElement('img');im.src=src;im.alt=pic.parentElement.querySelector('h3').textContent;im.loading='lazy';
+  const svg=pic.querySelector('svg');if(svg)svg.replaceWith(im);
+}));
+(function(){
+  const found={};const grid=$('gGrid');
+  function render(){
+    grid.textContent='';const keys=Object.keys(found).map(Number).sort((a,b)=>a-b);
+    $('gallery').hidden=!keys.length;
+    keys.forEach(k=>{const b=document.createElement('button');b.type='button';const im=document.createElement('img');im.src=found[k];im.alt='Photo '+k;im.loading='lazy';b.appendChild(im);
+      b.addEventListener('click',()=>{$('lbImg').src=found[k];$('lb').hidden=false});grid.appendChild(b)});
+  }
+  for(let n=1;n<=12;n++)probe('gallery-'+n,src=>{found[n]=src;render()});
+  $('lb').addEventListener('click',e=>{if(e.target.id!=='lbImg')$('lb').hidden=true});
+  addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
+})();
+
+})();
+</script>
+</body>
+</html>
