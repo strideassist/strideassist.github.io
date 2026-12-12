@@ -390,6 +390,7 @@ footer .big{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,9v
     <div><label for="rName">Name</label><input id="rName" maxlength="60" autocomplete="name"></div>
     <div><label for="rRole">Who are you?</label><select id="rRole"><option>Parent or carer</option><option>Physiotherapist or doctor</option><option>Student or maker</option><option>Visitor</option></select></div>
     <div class="full"><label for="rText">Your review</label><textarea id="rText" maxlength="600"></textarea></div>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="rWebsite">Leave this empty</label><input id="rWebsite" tabindex="-1" autocomplete="off"></div>
     <div class="full"><button class="btn" id="rSend" type="submit">Send review</button> <small style="color:var(--muted)">We read every review before it is shown here.</small><div id="rMsg" role="status"></div></div>
   </form>
 </div></section>
@@ -566,6 +567,9 @@ const SITE={
   /* Orders and reviews are emailed to you through FormSubmit (free). The first time someone
      sends a form, FormSubmit emails you a link to activate it: click it once. */
   formEndpoint:'https://formsubmit.co/ajax/simarantack25@gmail.com',
+  /* Address of your reviews backend on Render, for example 'https://strideassist-reviews.onrender.com'.
+     Leave empty to show only the reviews listed below. */
+  reviewsApi:'',
   /* Reviews you have approved. Add one line per real review. */
   reviews:[
     // {name:'Full name', role:'Parent', rating:5, text:'What they said, in their own words.', date:'2026-12-01'},
@@ -597,9 +601,12 @@ try{const url=location.href.split('#')[0];
   if(window.qrcode&&/^https?:/.test(url)){const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
   else{$('qr').closest('section').hidden=true}}catch(e){}
 
-/* reviews shown (approved by you) */
-(function(){
-  const list=$('rvList');const R=SITE.reviews||[];
+/* reviews: the ones you typed into SITE.reviews, plus the ones from your backend */
+let serverReviews=[];
+function showReviews(){
+  const list=$('rvList');list.textContent='';
+  const R=[...serverReviews,...(SITE.reviews||[])];
+  $('rvEmpty').textContent='No reviews yet. Be the first to share your experience.';
   $('rvEmpty').hidden=R.length>0;$('rvSum').hidden=R.length===0;
   if(!R.length)return;
   let sum=0;
@@ -618,7 +625,19 @@ try{const url=location.href.split('#')[0];
   $('rvAvg').textContent=avg.toFixed(1);
   $('rvStars').textContent='★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg));
   $('rvCount').textContent=R.length+(R.length===1?' review':' reviews');
-})();
+}
+async function loadReviews(){
+  if(!SITE.reviewsApi){showReviews();return}
+  const empty=$('rvEmpty');empty.hidden=false;empty.textContent='Loading reviews…';
+  const slow=setTimeout(()=>{empty.textContent='Loading reviews… the server is waking up, this can take up to a minute.'},4000);
+  try{
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),90000);
+    const r=await fetch(SITE.reviewsApi.replace(/\/$/,'')+'/api/reviews',{signal:ctl.signal});clearTimeout(to);
+    if(r.ok){const d=await r.json();if(Array.isArray(d))serverReviews=d}
+  }catch(e){}
+  clearTimeout(slow);showReviews();
+}
+loadReviews();
 
 /* clinician photos (only real ones you add) */
 (function(){
@@ -671,8 +690,25 @@ $('rvForm').addEventListener('submit',async e=>{
   if(!rating){say(m,'Pick a star rating first.','err');return}
   if(!name||text.length<10){say(m,'Add your name and a review of at least 10 characters.','err');return}
   $('rSend').disabled=true;
-  const ok=await deliver('New review for '+SITE.company,{Name:name,Role:$('rRole').value,Rating:rating+' of 5',Review:text},m,'Thank you. We read every review before it is shown here.');
-  if(ok)$('rvForm').reset();
+  let done=false;
+  if(SITE.reviewsApi){
+    say(m,'Sending your review…','ok');
+    try{
+      const r=await fetch(SITE.reviewsApi.replace(/\/$/,'')+'/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name,text,rating,role:$('rRole').value,website:$('rWebsite').value})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){
+        say(m,j.visible?'Thank you. Your review is now on the page.':'Thank you. We read every review before it is shown here.','ok');
+        $('rvForm').reset();rating=0;[...pick.children].forEach(s=>s.classList.remove('on'));
+        if(j.visible)loadReviews();
+        done=true;
+      }else if(r.status>=400&&r.status<500){say(m,j.error||'Please check your review and try again.','err');done=true}
+    }catch(err){}
+  }
+  if(!done){
+    const ok=await deliver('New review for '+SITE.company,{Name:name,Role:$('rRole').value,Rating:rating+' of 5',Review:text},m,'Thank you. We read every review before it is shown here.');
+    if(ok){$('rvForm').reset();rating=0;[...pick.children].forEach(s=>s.classList.remove('on'))}
+  }
   $('rSend').disabled=false;
 });
 
