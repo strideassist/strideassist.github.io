@@ -78,6 +78,15 @@ header.top nav a:hover{border-color:var(--coral)}
 section{padding-block:72px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
 .sec-head p{max-width:30em;color:var(--muted)}
+
+/* about / team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.team div{border:2px solid var(--fg);background:var(--bg);padding:14px 16px;box-shadow:4px 4px 0 var(--fg)}
+.team b{display:block;font-family:var(--display);font-size:1.05rem}
+.team span{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.teamphoto{display:block;width:100%;height:auto;border:2px solid var(--fg);box-shadow:6px 6px 0 var(--fg);margin-top:8px;background:var(--surface2)}
+@media (max-width:900px){.team{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.team{grid-template-columns:1fr}}
 /* products */
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .prod{display:flex;flex-direction:column;min-width:0;border:2px solid var(--fg);background:var(--bg)}
@@ -147,6 +156,7 @@ textarea{min-height:96px;resize:vertical}
 .star{font-size:1.8rem;line-height:1;background:none;border:0;cursor:pointer;color:#B9A44A;padding:2px}
 .star.on{color:#0A0A0A}
 .review{border:2px solid var(--fg);padding:18px;min-width:0;background:var(--bg)}
+.review .rvphoto{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 25%;margin:-18px -18px 14px;width:calc(100% + 36px);max-width:none;border-bottom:2px solid var(--fg)}
 .review .who{font-weight:700}.review small{color:var(--muted);font-family:var(--mono);font-size:.72rem}
 .rvlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
 .sum{display:flex;align-items:baseline;gap:12px;margin-top:20px}
@@ -220,7 +230,7 @@ footer .big{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,9v
 
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i></i><span class="co">StrideAssist</span></a>
-  <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#manuals">Manuals</a><a href="#reviews">Reviews</a></nav>
+  <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#about">About</a><a href="#manuals">Manuals</a><a href="#reviews">Reviews</a></nav>
   <button class="themebtn" id="themeBtn" type="button">Theme</button>
   <a class="btn sm" href="#order">Order</a>
 </div></header>
@@ -278,7 +288,7 @@ footer .big{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,9v
           <button class="btn sm buy" type="button" data-product="Smart shoe pair">Request quote</button></div>
       </article>
       <article class="prod">
-        <div class="pic c2" data-key="exo">
+        <div class="pic c2" data-key="exoskeleton">
           <svg viewBox="0 0 300 220"><rect x="128" y="10" width="26" height="92" rx="13" fill="#0A0A0A" transform="rotate(8 141 56)"/><circle cx="148" cy="102" r="18" fill="#FF4D2E" stroke="#0A0A0A" stroke-width="5"/><rect x="132" y="108" width="24" height="76" rx="12" fill="#0A0A0A" transform="rotate(-3 144 146)"/><rect x="104" y="150" width="34" height="30" fill="#2F4BFF" stroke="#0A0A0A" stroke-width="4"/><circle cx="141" cy="184" r="13" fill="#FFC933" stroke="#0A0A0A" stroke-width="5"/><path d="M70 196 L230 196 Q252 196 252 208 L70 208 Z" fill="#0A0A0A"/><path d="M118 190 L238 190" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
         <div class="info"><h3>Ankle exoskeleton</h3><p class="desc">Printed thigh and shank frame with an ankle servo. Choose the 9 g demo or the 35 kg·cm drive.</p>
           <div class="chips" role="group" aria-label="Servo"><button class="chip" type="button" aria-pressed="true" data-prod="Ankle exoskeleton, 9 g demo model">9 g</button><button class="chip" type="button" aria-pressed="false" data-prod="Ankle exoskeleton, 35 kg·cm version">35 kg·cm</button></div>
@@ -361,6 +371,12 @@ footer .big{font-family:var(--display);font-weight:900;font-size:clamp(2.4rem,9v
     <div><b>Overcurrent cutoff</b>With the optional INA219 current sensor, a jam cuts power. Without it, keep a hand on the switch.</div>
     <div><b>Testing order</b>Dummy leg first, then unloaded servo, then supervised use. Power the Pi from a battery bank while electrodes are on a child.</div>
   </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow">About us</p><h2 style="margin-top:8px">The team behind<br>StrideAssist</h2></div><p>Software, hardware and product design, with guidance from a mentor. We build low-cost, child-sized support for children with Duchenne muscular dystrophy.</p></div>
+  <div id="teamPic"></div>
+  <div class="team" id="teamList"></div>
 </div></section>
 
 <section id="manuals" style="background:var(--surface);border-block:2px solid var(--fg)"><div class="wrap">
@@ -572,12 +588,26 @@ const SITE={
   reviewsApi:'',
   /* Reviews you have approved. Add one line per real review. */
   reviews:[
-    // {name:'Full name', role:'Parent', rating:5, text:'What they said, in their own words.', date:'2026-12-01'},
+    // {name:'Full name', role:'Parent', rating:5, text:'What they said, in their own words.', date:'2026-12-01', img:'images/optional-photo.jpg'},
+    {name:'Dr Ashwani Kumar', role:'Physiotherapist or doctor', rating:5, img:'images/dr-ashwani-kumar.jpg',
+     text:'Excellent device for muscular dystrophy patients'},
+    {name:'Dr Kabir Taak', role:'Physiotherapist or doctor', rating:5,
+     text:'They provide comfortable foot support, improve stability while walking, and help reduce pressure on the feet. The design offers a good fit and makes daily mobility more comfortable for patients with muscle weakness. The quality and comfort are impressive, making them a useful supportive aid in day-to-day care. Highly recommended for DMD patients looking for additional foot support and walking comfort.'},
+    {name:'Dr. Sarvpreet Singh', role:'Physiotherapist or doctor', rating:5,
+     text:'An excellent and innovative concept with the potential to make a meaningful difference in the lives of children with Duchenne muscular dystrophy. The integration of AI, thoughtful engineering and affordability is truly impressive. A well-presented project with great social impact potential.'}
   ],
   /* Photos with clinicians. Put each image in the images folder. Add ONLY real photos
      of people who gave you written permission to show their photo, name and words. */
   clinicians:[
     // {img:'images/dr-name.jpg', name:'Dr. Full Name', role:'Paediatric physiotherapist, Hospital name', quote:'Their words, approved by them.'},
+  ],
+  /* The team shown in the About section. Change a name or role here. Put the group photo
+     in the images folder as team.jpg (or .png / .webp) and it appears automatically. */
+  team:[
+    {name:'Ridit Kaushal',role:'Software Designer'},
+    {name:'Krishna Nagwariya',role:'Hardware Engineer'},
+    {name:'Prince Rathore',role:'Product Designer'},
+    {name:'Pooja Tack',role:'Mentor'}
   ]
 };
 /* =============================================================== */
@@ -613,6 +643,7 @@ function showReviews(){
   R.forEach(r=>{
     sum+=Number(r.rating)||0;
     const card=document.createElement('div');card.className='review';
+    if(typeof r.img==='string'&&/^images\/[\w.-]+$/.test(r.img)){const ph=document.createElement('img');ph.className='rvphoto';ph.src=r.img;ph.alt='Photo of '+String(r.name||'').slice(0,60);ph.loading='lazy';card.appendChild(ph)}
     const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;align-items:baseline';
     const who=document.createElement('span');who.className='who';who.textContent=String(r.name||'').slice(0,60);
     const st=document.createElement('span');st.style.color='var(--warn)';st.textContent='★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)));
@@ -639,6 +670,12 @@ async function loadReviews(){
 }
 loadReviews();
 
+/* about: team text from SITE.team, group photo from images/team.(jpg|jpeg|png|webp) */
+(function(){
+  const T=SITE.team||[];const list=$('teamList');
+  T.forEach(m=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=m.name||'';const r=document.createElement('span');r.textContent=m.role||'';d.append(b,r);list.appendChild(d)});
+  probe('team',src=>{const im=document.createElement('img');im.className='teamphoto';im.src=src;im.loading='lazy';im.alt='The StrideAssist team: '+T.map(m=>m.name+' ('+m.role+')').join(', ');$('teamPic').appendChild(im)});
+})();
 /* clinician photos (only real ones you add) */
 (function(){
   const C=SITE.clinicians||[];if(!C.length)return;
